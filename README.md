@@ -2,9 +2,7 @@
 
 Vehicle insurance expiry tracking and WhatsApp reminder application.
 
-The latest commit's `insurance-reminder (1).zip` archive has been extracted into the [`insurance-reminder`](./insurance-reminder) directory. See that directory for the complete application source.
-
-For project-specific setup and deployment instructions, see [`insurance-reminder/README.md`](./insurance-reminder/README.md).
+The extracted project files are in the repository root.
 
 ## Deploy to GitHub Pages
 

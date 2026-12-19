@@ -26,23 +26,22 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: insurance-reminder/package-lock.json
 
       - name: Install dependencies
         run: npm ci
-        working-directory: insurance-reminder
 
       - name: Build
         run: npm run build:pages
-        working-directory: insurance-reminder
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: insurance-reminder/out
+          path: out
 
   deploy:
     environment:
