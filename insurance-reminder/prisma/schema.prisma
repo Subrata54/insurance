@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum WaStatus {
+  UNKNOWN
+  VALID
+  INVALID
+}
+
+enum MsgStatus {
+  QUEUED
+  SENDING
+  RETRY
+  SENT
+  DELIVERED
+  READ
+  FAILED
+  CANCELLED
+}
+
+model Vehicle {
+  id             Int       @id @default(autoincrement())
+  vehicleNumber  String    @unique
+  ownerName      String?
+  phone          String?
+  insurer        String?
+  policyNumber   String?
+  expiryDate     DateTime? @db.Date
+  waStatus       WaStatus  @default(UNKNOWN)
+  optedOut       Boolean   @default(false)
+  lastRemindedAt DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @default(now()) @updatedAt
+  messages       Message[]
+
+  @@index([expiryDate])
+  @@index([phone])
+  @@index([waStatus])
+}
+
+model Campaign {
+  id        Int       @id @default(autoincrement())
+  name      String
+  buckets   String[]
+  total     Int       @default(0)
+  createdAt DateTime  @default(now())
+  messages  Message[]
+}
+
+model Message {
+  id            Int       @id @default(autoincrement())
+  campaignId    Int
+  vehicleId     Int
+  phone         String
+  status        MsgStatus @default(QUEUED)
+  attempts      Int       @default(0)
+  nextAttemptAt DateTime  @default(now())
+  lockedAt      DateTime?
+  waMessageId   String?   @unique
+  lastError     String?
+  sentAt        DateTime?
+  deliveredAt   DateTime?
+  readAt        DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now()) @updatedAt
+  campaign      Campaign  @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  vehicle       Vehicle   @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, vehicleId])
+  @@index([status, nextAttemptAt])
+  @@index([vehicleId, status])
+}
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @default(now()) @updatedAt
+}
