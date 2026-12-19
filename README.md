@@ -6,7 +6,13 @@ The latest commit's `insurance-reminder (1).zip` archive has been extracted into
 
 For project-specific setup and deployment instructions, see [`insurance-reminder/README.md`](./insurance-reminder/README.md).
 
-## Deploy (works on Vercel's free Hobby plan)
+## Deploy to GitHub Pages
+
+Every push to `main` runs `.github/workflows/deploy-pages.yml` and publishes the static application under the repository's GitHub Pages site.
+
+GitHub Pages supports static files only. Database access and the WhatsApp/API routes require a server deployment such as Vercel; those features do not run on GitHub Pages.
+
+## Full application deployment (works on Vercel's free Hobby plan)
 1. Push this folder to a GitHub repository.
 2. vercel.com → **Add New → Project** → import the repository → **Deploy**. No environment variables are needed.
 3. Open the app. It shows **Connect a database**. In Vercel: project → **Storage** → **Create Database** → **Neon** (region Mumbai/Singapore, free) → **Connect** to the project → **Deployments → Redeploy**.
